@@ -2,12 +2,6 @@
 
 ### 讓你的 Codex / Claude Code 工作效率翻倍，產出翻倍
 
-[Discord](#) · [LINE 社群](#) · [Telegram](#)
-
-<p align="center">
-  <sub>加入社群：<a href="#">LINE</a> · <a href="#">Discord</a> · <a href="#">Teams</a> · <a href="#">Telegram</a></sub>
-</p>
-
 <p>
   <img src="https://img.shields.io/badge/Claude_Code-black?style=flat-square&logo=anthropic&logoColor=white" alt="Claude Code">
   <img src="https://img.shields.io/badge/OpenAI_Codex_CLI-412991?style=flat-square&logo=openai&logoColor=white" alt="OpenAI Codex CLI">
@@ -23,6 +17,19 @@
 1. **紀律話術** — 讓 AI 不敢放棄
 2. **除錯方法論** — 讓 AI 有能力不放棄
 3. **能動性鞭策** — 讓 AI 主動出擊而不是被動等待
+
+## 專案結構
+
+```text
+.
+├── .claude-plugin/              # Claude Code plugin 與 marketplace 中繼資料
+├── skills/nighteagle-debugging/ # 完整版 SKILL.md（Claude Code / Kiro Agent Skills）
+├── codex/nighteagle-debugging/  # Codex CLI 版 SKILL.md（精簡 description）
+├── commands/ye.md               # /ye 手動觸發指令
+├── cursor/rules/                # Cursor .mdc 規則檔
+├── kiro/steering/               # Kiro steering 規則檔
+└── landing/                     # Vite + React + TypeScript 介紹頁
+```
 
 ## 問題：AI 的五大偷懶模式
 
@@ -160,11 +167,11 @@
 
 ```bash
 # 方式一：透過 marketplace 安裝
-claude plugin marketplace add nighteagle-tw/nighteagle
+claude plugin marketplace add tboydar/nighteagle
 claude plugin install nighteagle@nighteagle-skills
 
 # 方式二：手動安裝
-git clone https://github.com/nighteagle-tw/nighteagle.git ~/.claude/plugins/nighteagle
+git clone https://github.com/tboydar/nighteagle.git ~/.claude/plugins/nighteagle
 ```
 
 ### OpenAI Codex CLI
@@ -174,12 +181,12 @@ Codex CLI 使用相同的 Agent Skills 開放標準（SKILL.md）。Codex 版本
 ```bash
 mkdir -p ~/.codex/skills/nighteagle-debugging
 curl -o ~/.codex/skills/nighteagle-debugging/SKILL.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/codex/nighteagle-debugging/SKILL.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/codex/nighteagle-debugging/SKILL.md
 
 # 如果需要 /ye 指令的話
 mkdir -p ~/.codex/prompts
 curl -o ~/.codex/prompts/ye.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/commands/ye.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/commands/ye.md
 ```
 
 專案級安裝（僅當前專案生效）：
@@ -187,12 +194,12 @@ curl -o ~/.codex/prompts/ye.md \
 ```bash
 mkdir -p .agents/skills/nighteagle-debugging
 curl -o .agents/skills/nighteagle-debugging/SKILL.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/codex/nighteagle-debugging/SKILL.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/codex/nighteagle-debugging/SKILL.md
 
 # 如果需要 /ye 指令的話
 mkdir -p .agents/prompts
 curl -o .agents/prompts/ye.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/commands/ye.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/commands/ye.md
 ```
 
 ### Cursor
@@ -203,7 +210,7 @@ Cursor 使用 `.mdc` 規則檔案（Markdown + YAML frontmatter）。夜鷹規�
 # 專案級安裝（推薦）
 mkdir -p .cursor/rules
 curl -o .cursor/rules/nighteagle-debugging.mdc \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/cursor/rules/nighteagle-debugging.mdc
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/cursor/rules/nighteagle-debugging.mdc
 ```
 
 ### Kiro
@@ -215,7 +222,7 @@ Kiro 支援兩種載入方式：**Steering**（自動語意觸發）和 **Agent 
 ```bash
 mkdir -p .kiro/steering
 curl -o .kiro/steering/nighteagle-debugging.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/kiro/steering/nighteagle-debugging.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/kiro/steering/nighteagle-debugging.md
 ```
 
 **方式二：Agent Skills（與 Claude Code 相同格式）**
@@ -223,12 +230,24 @@ curl -o .kiro/steering/nighteagle-debugging.md \
 ```bash
 mkdir -p .kiro/skills/nighteagle-debugging
 curl -o .kiro/skills/nighteagle-debugging/SKILL.md \
-  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/skills/nighteagle-debugging/SKILL.md
+  https://raw.githubusercontent.com/tboydar/nighteagle/main/skills/nighteagle-debugging/SKILL.md
 ```
+
+## 本地開發（landing/）
+
+`landing/` 是此專案的介紹頁，使用 Vite + React + TypeScript。
+
+```bash
+cd landing
+npm ci
+npm run dev
+```
+
+其他可用指令：`npm run lint`、`npm run build`。
 
 ## 搭配使用
 
-- `superpowers:systematic-debugging` — 夜鷹加動力層，systematic-debugging 提供方法論
+- `superpowers:systematic-debugging` — 夜鷹加上動力層，systematic-debugging 提供方法論
 - `superpowers:verification-before-completion` — 防止虛假「已修復」宣稱
 
 ## License

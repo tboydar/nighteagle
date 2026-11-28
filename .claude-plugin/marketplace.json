@@ -3,7 +3,7 @@
   "description": "夜鷹除錯激勵引擎 — 用台灣科技業紀律文化驅動 AI 窮盡一切方案，靈感來自台積電夜鷹計畫",
   "owner": {
     "name": "NightEagle Taiwan",
-    "url": "https://github.com/nighteagle-tw"
+    "url": "https://github.com/tboydar"
   },
   "plugins": [
     {
@@ -13,7 +13,7 @@
       "source": "./",
       "author": {
         "name": "NightEagle Taiwan",
-        "url": "https://github.com/nighteagle-tw"
+        "url": "https://github.com/tboydar"
       }
     }
   ]

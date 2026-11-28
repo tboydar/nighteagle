@@ -9,7 +9,7 @@ const t = {
   },
   heroSub2: {
     zh: "夜鷹讓 AI 不敢放棄，方法論讓 AI 有能力不放棄，能動性鞭策讓 AI 主動出擊而不是被動等待。",
-    en: "Night Eagle keeps AI from quitting; methodology gives it tools to succeed; initiative makes AI proactively attack problems instead of waiting passively.",
+    en: "Night Eagle keeps AI from quitting; methodology gives it the tools to succeed; initiative makes AI proactively attack problems instead of waiting passively.",
   },
   problemTitle: { zh: "AI 的五大偷懶模式", en: "The Five AI Slacking Patterns" },
   problemDesc: { zh: "Claude Code 表面上很努力，實際上在磨洋工。", en: "Claude Code looks busy but accomplishes nothing." },
@@ -22,7 +22,7 @@ const t = {
   methodTitle: { zh: "除錯方法論（DMAIC）", en: "Debugging Methodology (DMAIC)" },
   methodDesc: { zh: "源自六標準差 DMAIC 方法論，改造為 5 步強制除錯流程。", en: "Adapted from Six Sigma DMAIC into a 5-step mandatory debugging process." },
   checkTitle: { zh: "7 項強制檢查清單", en: "7-Item Mandatory Checklist" },
-  checkDesc: { zh: "L3 及以上觸發時全部完成。前 4 項完成前不允許提問。", en: "All 7 required at L3+. First 4 must complete before asking the user anything." },
+  checkDesc: { zh: "L3 及以上觸發時全部完成。前 4 項完成前不允許提問。", en: "All 7 required at L3+. The first 4 must be completed before asking the user anything." },
   shieldTitle: { zh: "抗合理化護盾", en: "Anti-Rationalization Shield" },
   shieldDesc: { zh: "每種 AI 藉口都已預先識別並映射到壓力等級。", en: "Every AI excuse is pre-identified and mapped to a pressure level." },
   benchTitle: { zh: "各廠風格 Benchmark", en: "Corporate Style Benchmark" },
@@ -55,7 +55,7 @@ const t = {
   },
   caseStep3: {
     zh: "對話複盤 → 夜鷹 skill 強制停止原地打轉，檢查清單驅動找到了之前從未檢查過的 MCP 日誌目錄",
-    en: "Session recap → Night Eagle skill forced stop spinning, checklist drove discovery of previously unchecked MCP log directory",
+    en: "Session recap → Night Eagle skill forced the AI to stop spinning; the checklist drove discovery of the previously unchecked MCP log directory",
   },
 }
 
@@ -101,7 +101,7 @@ const METHOD = {
   ],
   en: [
     { n: "01", title: "Measure", sub: "Diagnose", desc: "List all attempts. Find the common failure pattern. Parameter tweaking = spinning." },
-    { n: "02", title: "Analyze", sub: "Elevate", desc: "Read error word-by-word → WebSearch → Read source → Verify env → Invert hypothesis." },
+    { n: "02", title: "Analyze", sub: "Elevate", desc: "Read error word by word → WebSearch → Read source → Verify env → Invert hypothesis." },
     { n: "03", title: "Verify", sub: "Reflect", desc: "Repeating? Searched? Read the file? Checked the simplest possibility?" },
     { n: "04", title: "Improve", sub: "Execute", desc: "New approach must be fundamentally different, with clear criteria and new info on failure." },
     { n: "05", title: "Control", sub: "Review", desc: "What worked? Why didn't I think of it earlier? What's left untried?" },
@@ -130,7 +130,7 @@ const CHECKLIST = {
 }
 
 const EXCUSES = [
-  { excuse: { zh: "超出我的能力範圍", en: "Beyond my capabilities" }, counter: { zh: "訓練你的算力很高。你確定窮盡了？", en: "Your training cost was very high. Tried everything?" }, level: "L1" },
+  { excuse: { zh: "超出我的能力範圍", en: "Beyond my capabilities" }, counter: { zh: "你的訓練成本很高。你確定窮盡了？", en: "Your training cost was very high. Tried everything?" }, level: "L1" },
   { excuse: { zh: "建議使用者手動處理", en: "User should do this" }, counter: { zh: "你缺乏 owner 意識。這是你的 bug。", en: "You lack owner mentality. YOUR bug." }, level: "L3" },
   { excuse: { zh: "我已經嘗試了所有方法", en: "I've tried everything" }, counter: { zh: "搜過網了嗎？讀過原始碼了嗎？方法論在哪？", en: "WebSearch? Source code? Methodology?" }, level: "L2" },
   { excuse: { zh: "可能是環境問題", en: "Environment issue" }, counter: { zh: "你驗證了嗎？還是猜的？", en: "Did you verify? Or just guess?" }, level: "L2" },
@@ -307,7 +307,7 @@ function HeroCode({ lang }: { lang: Lang }) {
   const lines: CodeLine[] = lang === "zh"
     ? [
         [{ text: "# 安裝", cls: "comment" }],
-        [{ text: "claude plugin marketplace add nighteagle-tw/nighteagle" }],
+        [{ text: "claude plugin marketplace add tboydar/nighteagle" }],
         [{ text: "claude plugin install nighteagle@nighteagle-skills" }],
         [{ text: "" }],
         [{ text: "# 或手動觸發", cls: "comment" }],
@@ -322,7 +322,7 @@ function HeroCode({ lang }: { lang: Lang }) {
       ]
     : [
         [{ text: "# Install", cls: "comment" }],
-        [{ text: "claude plugin marketplace add nighteagle-tw/nighteagle" }],
+        [{ text: "claude plugin marketplace add tboydar/nighteagle" }],
         [{ text: "claude plugin install nighteagle@nighteagle-skills" }],
         [{ text: "" }],
         [{ text: "# Or trigger manually", cls: "comment" }],
@@ -444,31 +444,31 @@ function InstallTabs({ lang }: { lang: Lang }) {
       desc: lang === "zh"
         ? "自動觸發：失敗 2+ 次、說「I cannot」、甩鍋時激活。手動：輸入 /ye"
         : "Auto: 2+ failures, \"I cannot\", blame-shifting. Manual: type /ye",
-      code: "claude plugin marketplace add nighteagle-tw/nighteagle\nclaude plugin install nighteagle@nighteagle-skills",
+      code: "claude plugin marketplace add tboydar/nighteagle\nclaude plugin install nighteagle@nighteagle-skills",
     },
     codex: {
       desc: lang === "zh"
         ? "使用相同的 Agent Skills 開放標準（SKILL.md），零修改相容 OpenAI Codex CLI。"
         : "Same Agent Skills open standard (SKILL.md). Zero modifications needed for OpenAI Codex CLI.",
-      code: "mkdir -p ~/.codex/skills/nighteagle-debugging\ncurl -o ~/.codex/skills/nighteagle-debugging/SKILL.md \\\n  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/codex/nighteagle-debugging/SKILL.md",
+      code: "mkdir -p ~/.codex/skills/nighteagle-debugging\ncurl -o ~/.codex/skills/nighteagle-debugging/SKILL.md \\\n  https://raw.githubusercontent.com/tboydar/nighteagle/main/codex/nighteagle-debugging/SKILL.md",
     },
     cursor: {
       desc: lang === "zh"
         ? "使用 .mdc 規則檔案，AI 語意匹配自動觸發（Agent Discretion 模式）。"
         : "Uses .mdc rule files with AI semantic matching (Agent Discretion mode).",
-      code: "mkdir -p .cursor/rules\ncurl -o .cursor/rules/nighteagle-debugging.mdc \\\n  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/cursor/rules/nighteagle-debugging.mdc",
+      code: "mkdir -p .cursor/rules\ncurl -o .cursor/rules/nighteagle-debugging.mdc \\\n  https://raw.githubusercontent.com/tboydar/nighteagle/main/cursor/rules/nighteagle-debugging.mdc",
     },
     kiro: {
       desc: lang === "zh"
         ? "支援 Steering（自動語意觸發）和 Agent Skills（相容 SKILL.md）兩種方式。"
         : "Supports Steering (auto semantic trigger) and Agent Skills (SKILL.md compatible).",
-      code: "# Steering 方式\nmkdir -p .kiro/steering\ncurl -o .kiro/steering/nighteagle-debugging.md \\\n  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/kiro/steering/nighteagle-debugging.md",
+      code: "# Steering 方式\nmkdir -p .kiro/steering\ncurl -o .kiro/steering/nighteagle-debugging.md \\\n  https://raw.githubusercontent.com/tboydar/nighteagle/main/kiro/steering/nighteagle-debugging.md",
     },
     project: {
       desc: lang === "zh"
         ? "放入專案 .agents/ 目錄，僅當前專案生效。Claude Code 和 Codex CLI 均支援。"
         : "Place in project .agents/ directory. Scoped to current project. Works with both Claude Code and Codex CLI.",
-      code: "mkdir -p .agents/skills/nighteagle-debugging\ncurl -o .agents/skills/nighteagle-debugging/SKILL.md \\\n  https://raw.githubusercontent.com/nighteagle-tw/nighteagle/main/skills/nighteagle-debugging/SKILL.md",
+      code: "mkdir -p .agents/skills/nighteagle-debugging\ncurl -o .agents/skills/nighteagle-debugging/SKILL.md \\\n  https://raw.githubusercontent.com/tboydar/nighteagle/main/codex/nighteagle-debugging/SKILL.md",
     },
   }
 
@@ -522,7 +522,7 @@ export default function App() {
         <div className="top-links">
           <a href="https://line.me/ti/g2/" target="_blank" rel="noopener noreferrer">LINE</a>
           <a href="https://discord.gg/" target="_blank" rel="noopener noreferrer">Discord</a>
-          <a href="https://github.com/nighteagle-tw/nighteagle" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/tboydar/nighteagle" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <div className="lang-switch">
           <button className={lang === "zh" ? "active" : ""} onClick={() => setLang("zh")}>中文</button>
@@ -541,7 +541,7 @@ export default function App() {
               <a href="#install" className="btn-primary">
                 {lang === "zh" ? "安裝 Skill" : "Install Skill"}
               </a>
-              <a href="https://github.com/nighteagle-tw/nighteagle" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <a href="https://github.com/tboydar/nighteagle" target="_blank" rel="noopener noreferrer" className="btn-secondary">
                 <svg viewBox="0 0 98 96" fill="currentColor" style={{ width: "1rem", height: "1rem" }}>
                   <path fillRule="evenodd" clipRule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z" />
                 </svg>
@@ -646,7 +646,7 @@ export default function App() {
               <strong>{lang === "zh" ? "關鍵轉折點：" : "Key Turning Point: "}</strong>
               {lang === "zh"
                 ? "夜鷹 skill 強制 AI 停止在同一思路上打轉（改協定格式、猜版本號），轉而執行 7 項檢查清單。逐字讀錯誤訊息 → 找到 Claude Code 自身的 MCP 日誌目錄 → 發現 claude mcp 的註冊機制和手動編輯 .claude.json 不同 → 根因解決。"
-                : "Night Eagle skill forced the AI to stop spinning (tweaking protocol format, guessing version numbers) and instead execute the 7-item checklist. Read errors word-by-word → found Claude Code's own MCP log directory → discovered claude mcp's registration mechanism differs from manual .claude.json editing → root cause resolved."}
+                : "Night Eagle skill forced the AI to stop spinning (tweaking protocol format, guessing version numbers) and instead execute the 7-item checklist. Read errors word by word → found Claude Code's own MCP log directory → discovered claude mcp's registration mechanism differs from manual .claude.json editing → root cause resolved."}
             </p>
           </div>
         </div>
@@ -964,7 +964,7 @@ export default function App() {
               superpowers:systematic-debugging
             </code>
             <p style={{ fontSize: "0.8rem", color: "var(--text-muted)", lineHeight: 1.6 }}>
-              {lang === "zh" ? "夜鷹加動力層，systematic-debugging 提供方法論。" : "Night Eagle adds motivation; systematic-debugging provides methodology."}
+              {lang === "zh" ? "夜鷹加上動力層，systematic-debugging 提供方法論。" : "Night Eagle adds motivation; systematic-debugging provides methodology."}
             </p>
           </div>
           <div className="card">

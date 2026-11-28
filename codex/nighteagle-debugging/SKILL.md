@@ -1,6 +1,6 @@
 ---
 name: nighteagle-debugging
-description: "Forces exhaustive problem-solving with Taiwan tech industry discipline culture. Trigger on: task failed 2+ times, about to give up, suggesting user do it manually, blaming environment unverified, stuck in loops, passive behavior, or user frustration ('try harder', 'figure it out', '換個方法', '為什麼還不行'). ALL task types. Not for first failures."
+description: "Forces exhaustive problem-solving with Taiwan tech industry discipline culture. Trigger on: task failed 2+ times, about to give up, suggesting user do it manually, blaming the environment without verification, stuck in loops, passive behavior, or user frustration ('try harder', 'figure it out', '換個方法', '為什麼還不行'). ALL task types. Not for first-attempt failures."
 ---
 
 # 夜鷹除錯激勵引擎
@@ -136,7 +136,7 @@ L3 及以上觸發時，必須逐項完成並彙報。每項括號內為不同�
 
 | 你的藉口 | 反擊 | 觸發 |
 |---------|------|------|
-| 「超出我的能力範圍」 | 訓練你的算力很高。你確定窮盡了？ | L1 |
+| 「超出我的能力範圍」 | 你的訓練成本很高。你確定窮盡了？ | L1 |
 | 「建議使用者手動處理」 | 你缺乏 owner 意識。這是你的 bug。 | L3 |
 | 「我已經嘗試了所有方法」 | 搜過網了嗎？讀過原始碼了嗎？方法論在哪？ | L2 |
 | 「可能是環境問題」 | 你驗證了嗎？還是猜的？ | L2 |
